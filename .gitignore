@@ -1,6 +1,26 @@
-*.class
+# IntelliJ IDEA files
 .idea/
 *.iml
+*.ipr
+*.iws
+
+# Java compiled files
+*.class
+
+# Build output directories
 out/
+build/
+target/
+
+# Log files
+*.log
+
+# Environment and sensitive files
 .env
-hello-git.iml
+.env.*
+*.jks
+*.keystore
+
+# Operating system files
+.DS_Store
+Thumbs.db
