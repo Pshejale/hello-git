@@ -1,7 +1,7 @@
-interface Energysource{
+interface EnergySource{
     boolean recharge(String vehicle);
 }
-class electriccharging implements Energysource{
+class ElectricCharging implements Energysource{
 
     @Override
     public boolean recharge(String vehicle){
@@ -11,7 +11,7 @@ class electriccharging implements Energysource{
     }
 }
 
-class hydrogenfuel implements Energysource{
+class HydrogenFuel implements Energysource{
 
     @Override
     public boolean recharge(String vehicle){
@@ -20,7 +20,7 @@ class hydrogenfuel implements Energysource{
         return true;
     }
 }
-class solarcharging implements Energysource{
+class SolarCharging implements Energysource{
 
     @Override
     public boolean recharge(String vehicle){
@@ -30,10 +30,10 @@ class solarcharging implements Energysource{
     }
 }
 
-class energystation{
+class EnergyStation{
     void charge(String vehicle,Energysource source){
         if(source.recharge(vehicle)){
-            System.out.println("Vehicle is ready to drive!");
+            System.out.println("Vehicle is ready to drive");
         }
         System.out.println("");
     }
@@ -41,9 +41,9 @@ class energystation{
 
 public class EnergyDemo_inter {
     public  static  void  main(String[] args){
-        energystation station=new energystation();
-        station.charge("tesla",new electriccharging());
-        station.charge("Toyata ",new hydrogenfuel());
-        station.charge("solar car",new solarcharging());
+        energystation station=new EnergyStation();
+        station.charge("tesla",new ElectricCharging());
+        station.charge("Toyata ",new HydrogenFuel());
+        station.charge("solar car",new SolarCharging());
     }
 }
