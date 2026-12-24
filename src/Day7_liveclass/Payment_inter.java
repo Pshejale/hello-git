@@ -1,3 +1,4 @@
+package Day7_liveclass;
 interface PaymentMethod {
     boolean pay(double amount);
 }

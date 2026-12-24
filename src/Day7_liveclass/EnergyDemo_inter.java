@@ -1,7 +1,8 @@
+package Day7_liveclass;
 interface EnergySource{
     boolean recharge(String vehicle);
 }
-class ElectricCharging implements Energysource{
+class ElectricCharging implements EnergySource{
 
     @Override
     public boolean recharge(String vehicle){
@@ -11,7 +12,7 @@ class ElectricCharging implements Energysource{
     }
 }
 
-class HydrogenFuel implements Energysource{
+class HydrogenFuel implements EnergySource{
 
     @Override
     public boolean recharge(String vehicle){
@@ -20,7 +21,7 @@ class HydrogenFuel implements Energysource{
         return true;
     }
 }
-class SolarCharging implements Energysource{
+class SolarCharging implements EnergySource{
 
     @Override
     public boolean recharge(String vehicle){
@@ -31,7 +32,7 @@ class SolarCharging implements Energysource{
 }
 
 class EnergyStation{
-    void charge(String vehicle,Energysource source){
+    void charge(String vehicle,EnergySource source){
         if(source.recharge(vehicle)){
             System.out.println("Vehicle is ready to drive");
         }
@@ -41,9 +42,9 @@ class EnergyStation{
 
 public class EnergyDemo_inter {
     public  static  void  main(String[] args){
-        energystation station=new EnergyStation();
+        EnergyStation station=new EnergyStation();
         station.charge("tesla",new ElectricCharging());
-        station.charge("Toyata ",new HydrogenFuel());
+        station.charge("Toyota",new HydrogenFuel());
         station.charge("solar car",new SolarCharging());
     }
 }
