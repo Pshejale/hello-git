@@ -2,7 +2,7 @@ package PracticeProblems;
 
 import java.util.Scanner;
 
-public class LineComparison {
+public class LineComparison implements Comparable<LineComparison> {
 
     private final double x1;
     private final double y1;
@@ -10,7 +10,8 @@ public class LineComparison {
     private final double y2;
 
     // Constructor
-    public LineComparison(double x1, double y1, double x2, double y2) {
+    public LineComparison(double x1, double y1,
+                          double x2, double y2) {
         this.x1 = x1;
         this.y1 = y1;
         this.x2 = x2;
@@ -19,7 +20,8 @@ public class LineComparison {
 
     // UC1: Calculate length of a line
     public double calculateLength() {
-        return Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+        return Math.sqrt(Math.pow(x2 - x1, 2)
+                + Math.pow(y2 - y1, 2));
     }
 
     // UC2: Check equality of two lines
@@ -36,12 +38,21 @@ public class LineComparison {
 
         LineComparison other = (LineComparison) obj;
 
-        return Double.compare(this.calculateLength(), other.calculateLength()) == 0;
+        return Double.compare(this.calculateLength(),
+                other.calculateLength()) == 0;
     }
 
     @Override
     public int hashCode() {
         return Double.hashCode(calculateLength());
+    }
+
+    // UC3: Compare two lines
+    @Override
+    public int compareTo(LineComparison other) {
+
+        return Double.compare(this.calculateLength(),
+                other.calculateLength());
     }
 
     // Method to read line coordinates
@@ -74,14 +85,28 @@ public class LineComparison {
         System.out.println("\nEnter coordinates of Line 2:");
         LineComparison line2 = readLine(sc);
 
-        System.out.println("\nLength of Line 1: " + line1.calculateLength());
+        System.out.println("\nLength of Line 1: "
+                + line1.calculateLength());
 
-        System.out.println("Length of Line 2: " + line2.calculateLength());
+        System.out.println("Length of Line 2: "
+                + line2.calculateLength());
 
+        // UC2: Equality check
         if (line1.equals(line2)) {
             System.out.println("Both lines are equal.");
         } else {
             System.out.println("Both lines are not equal.");
+        }
+
+        // UC3: Comparison
+        int result = line1.compareTo(line2);
+
+        if (result > 0) {
+            System.out.println("Line 1 is greater than Line 2.");
+        } else if (result < 0) {
+            System.out.println("Line 1 is less than Line 2.");
+        } else {
+            System.out.println("Line 1 is equal to Line 2.");
         }
 
         sc.close();
