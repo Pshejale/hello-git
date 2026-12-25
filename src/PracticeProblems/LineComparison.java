@@ -10,25 +10,42 @@ public class LineComparison {
     private final double y2;
 
     // Constructor
-    public LineComparison(double x1, double y1,
-                          double x2, double y2) {
+    public LineComparison(double x1, double y1, double x2, double y2) {
         this.x1 = x1;
         this.y1 = y1;
         this.x2 = x2;
         this.y2 = y2;
     }
 
-    // Method to calculate line length
+    // UC1: Calculate length of a line
     public double calculateLength() {
-        return Math.sqrt(Math.pow(x2 - x1, 2)
-                + Math.pow(y2 - y1, 2));
+        return Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
     }
 
-    public static void main(String[] args) {
+    // UC2: Check equality of two lines
+    @Override
+    public boolean equals(Object obj) {
 
-        Scanner sc = new Scanner(System.in);
+        if (this == obj) {
+            return true;
+        }
 
-        System.out.println("Welcome to Line Comparison Computation Program");
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+
+        LineComparison other = (LineComparison) obj;
+
+        return Double.compare(this.calculateLength(), other.calculateLength()) == 0;
+    }
+
+    @Override
+    public int hashCode() {
+        return Double.hashCode(calculateLength());
+    }
+
+    // Method to read line coordinates
+    public static LineComparison readLine(Scanner sc) {
 
         System.out.print("Enter x1: ");
         double x1 = sc.nextDouble();
@@ -42,10 +59,30 @@ public class LineComparison {
         System.out.print("Enter y2: ");
         double y2 = sc.nextDouble();
 
-        LineComparison line = new LineComparison(x1, y1, x2, y2);
+        return new LineComparison(x1, y1, x2, y2);
+    }
 
-        System.out.println("Length of the line: "
-                + line.calculateLength());
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Welcome to Line Comparison Computation Program");
+
+        System.out.println("\nEnter coordinates of Line 1:");
+        LineComparison line1 = readLine(sc);
+
+        System.out.println("\nEnter coordinates of Line 2:");
+        LineComparison line2 = readLine(sc);
+
+        System.out.println("\nLength of Line 1: " + line1.calculateLength());
+
+        System.out.println("Length of Line 2: " + line2.calculateLength());
+
+        if (line1.equals(line2)) {
+            System.out.println("Both lines are equal.");
+        } else {
+            System.out.println("Both lines are not equal.");
+        }
 
         sc.close();
     }
