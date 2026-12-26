@@ -42,7 +42,9 @@ public class SnakeAndLadder {
 
             case LADDER:
                 System.out.println("Player got a Ladder");
-                position += dice;
+                if(position+dice<=WINNING_POSITION){//UC5: Check for the exciding the wining position
+                    position += dice;
+                }
                 break;
 
             case SNAKE:
@@ -68,7 +70,6 @@ public class SnakeAndLadder {
             System.out.println("\nDice rolled: " + dice);
 
             int option = checkOption();
-
             movePlayer(dice, option);
         }
 
