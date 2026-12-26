@@ -8,6 +8,8 @@ public class SnakeAndLadder {
     private static final int LADDER = 1;
     private static final int SNAKE = 2;
 
+    private static final int WINNING_POSITION = 100;
+
     // UC1: Initialize player position
     private int position = 0;
 
@@ -17,18 +19,19 @@ public class SnakeAndLadder {
 
     // UC2: Roll the dice
     public int rollDice() {
+
         Random random = new Random();
         return random.nextInt(6) + 1;
     }
 
-    //UC3:select the random option
+    // UC3: Randomly select an option
     public int checkOption() {
 
         Random random = new Random();
         return random.nextInt(3);
     }
 
-    // UC3: Update player position
+    // UC3 and UC4: Update player position
     public void movePlayer(int dice, int option) {
 
         switch (option) {
@@ -47,21 +50,41 @@ public class SnakeAndLadder {
                 position -= dice;
                 break;
         }
+
+        // UC4: Reset negative position to 0
+        if (position < 0) {
+            position = 0;
+            System.out.println("Player restarted from position 0");
+        }
+    }
+
+    // UC4: Repeat until winning position
+    public void playGame() {
+
+        while (position < WINNING_POSITION) {
+
+            int dice = rollDice();
+
+            System.out.println("\nDice rolled: " + dice);
+
+            int option = checkOption();
+
+            movePlayer(dice, option);
+        }
+
+        System.out.println("\nPlayer won the game!");
+        System.out.println("Final position: " + position);
     }
 
     public static void main(String[] args) {
 
         System.out.println("Welcome to Snake and Ladder Game");
+
         SnakeAndLadder player = new SnakeAndLadder();
-        System.out.println("Player starting position: " + player.getPosition());
 
-        int dice = player.rollDice();
-        System.out.println("Dice rolled: " + dice);
+        System.out.println("Player starting position: "
+                + player.getPosition());
 
-        int option = player.checkOption();
-
-        player.movePlayer(dice, option);
-
-        System.out.println("Current player position: " + player.getPosition());
+        player.playGame();
     }
 }
