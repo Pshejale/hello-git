@@ -60,4 +60,49 @@ public class AddressBook {
             System.out.println();
         }
     }
+
+    // UC3: Edit existing contact using person's name
+    public void editContact(Scanner sc) {
+
+        System.out.print("Enter First Name to edit: ");
+        String firstName = sc.nextLine();
+
+        System.out.print("Enter Last Name to edit: ");
+        String lastName = sc.nextLine();
+
+        // UC3: Search for the contact
+        for (Contact contact : contacts) {
+
+            if (contact.getFirstName().equalsIgnoreCase(firstName)
+                    && contact.getLastName().equalsIgnoreCase(lastName)) {
+
+                System.out.println("\nContact found!");
+                System.out.println(contact);
+
+                // UC3: Update contact details
+                System.out.print("\nEnter New Address: ");
+                contact.setAddress(sc.nextLine());
+
+                System.out.print("Enter New City: ");
+                contact.setCity(sc.nextLine());
+
+                System.out.print("Enter New State: ");
+                contact.setState(sc.nextLine());
+
+                System.out.print("Enter New ZIP: ");
+                contact.setZip(sc.nextLine());
+
+                System.out.print("Enter New Phone Number: ");
+                contact.setPhoneNumber(sc.nextLine());
+
+                System.out.print("Enter New Email: ");
+                contact.setEmail(sc.nextLine());
+
+                System.out.println("\nContact updated successfully!");
+                return;
+            }
+        }
+
+        System.out.println("Contact not found.");
+    }
 }

@@ -19,7 +19,8 @@ public class AddressBookMain {
 
             System.out.println("\n1. Add Contact");
             System.out.println("2. Display Contacts");
-            System.out.println("3. Exit");
+            System.out.println("3. Edit Contact");
+            System.out.println("4. Exit");
 
             System.out.print("Enter your choice: ");
             int choice = sc.nextInt();
@@ -35,7 +36,12 @@ public class AddressBookMain {
                     addressBook.displayContacts();
                     break;
 
+                // UC3: Edit existing contact
                 case 3:
+                    addressBook.editContact(sc);
+                    break;
+
+                case 4:
                     System.out.println("Exiting Address Book");
                     sc.close();
                     return;
