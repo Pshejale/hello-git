@@ -1,6 +1,7 @@
 package Employee;
 
 import java.util.Random;
+import java.util.ArrayList;
 
 // UC11: Implement employee wage computation interface
 public class EmpWageBuilder implements IComputeEmpWage {
@@ -13,29 +14,24 @@ public class EmpWageBuilder implements IComputeEmpWage {
     private static final int PART_TIME_HOURS = 8;
 
     // UC10: Store multiple company objects using an array
-    private final CompanyEmpWage[] companies =
-            new CompanyEmpWage[10];
-
-    private int numberOfCompanies = 0;
+    // UC12: Refactor array into ArrayList
+    private final ArrayList<CompanyEmpWage> companies =
+            new ArrayList<>();
 
     // UC10: Add a new company to the array
     // UC11: Implement interface method
+    // UC12: Add a new company using ArrayList
     @Override
     public void addCompanyEmpWage(String company,
                                   int wagePerHour,
                                   int workingDaysPerMonth,
                                   int monthlyWorkingHours) {
 
-        if (numberOfCompanies >= companies.length) {
-            System.out.println("Maximum company limit reached.");
-            return;
-        }
-
-        companies[numberOfCompanies] = new CompanyEmpWage(
+        CompanyEmpWage companyEmpWage = new CompanyEmpWage(
                 company, wagePerHour,
                 workingDaysPerMonth, monthlyWorkingHours);
 
-        numberOfCompanies++;
+        companies.add(companyEmpWage);
     }
 
     // UC1 and UC3: Check employee attendance
@@ -125,12 +121,11 @@ public class EmpWageBuilder implements IComputeEmpWage {
 
     // UC10: Compute employee wages for all companies
     // UC11: Implement interface method
+    // UC12: Iterate through companies using ArrayList
     @Override
     public void computeEmpWage() {
 
-        for (int i = 0; i < numberOfCompanies; i++) {
-
-            CompanyEmpWage company = companies[i];
+        for (CompanyEmpWage company : companies) {
 
             int totalWage = calculateMonthlyWage(company);
 
@@ -143,15 +138,16 @@ public class EmpWageBuilder implements IComputeEmpWage {
 
     // UC10: Display total wages for all companies
     // UC11: Implement interface method
+    // UC12: Display company wages using ArrayList
     @Override
     public void displayWages() {
 
         System.out.println("\n  Monthly Wage Summary  ");
 
-        for (int i = 0; i < numberOfCompanies; i++) {
+        for (CompanyEmpWage company : companies) {
 
-            System.out.println(companies[i].getCompany()
-                    + ": Rs " + companies[i].getTotalWage());
+            System.out.println(company.getCompany()
+                    + ": Rs " + company.getTotalWage());
         }
     }
 }
