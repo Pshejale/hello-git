@@ -13,6 +13,8 @@ public class SnakeAndLadder {
     // UC1: Initialize player position
     private int position = 0;
 
+    private int diceCount=0;//UC4 : Total number of time dice is roled
+
     public int getPosition() {
         return position;
     }
@@ -61,32 +63,79 @@ public class SnakeAndLadder {
     }
 
     // UC4: Repeat until winning position
-    public void playGame() {
-        int diceCount=0;//UC4 : Total number of time dice is roled
-        while (position < WINNING_POSITION) {
+    // UC7: Play with two players
+    public static void playGame() {
 
-            int dice = rollDice();
+        // UC7: Create two players
+        SnakeAndLadder player1 = new SnakeAndLadder();
+        SnakeAndLadder player2 = new SnakeAndLadder();
 
-            System.out.println("\nDice rolled: " + dice);
-            diceCount++;
-            int option = checkOption();
-            movePlayer(dice, option);
-            System.out.println("Current Position: " + position);
+        int currentPlayer = 1;
+
+        System.out.println("Player 1 starting position: " + player1.getPosition());
+
+        System.out.println("Player 2 starting position: " + player2.getPosition());
+
+        while (player1.position < WINNING_POSITION && player2.position < WINNING_POSITION) {
+
+            SnakeAndLadder player;
+
+            // UC7: Select the current player
+            if (currentPlayer == 1) {
+                player = player1;
+            } else {
+                player = player2;
+            }
+
+            System.out.println("\nPlayer " + currentPlayer + "'s turn");
+
+            int dice = player.rollDice();
+
+            System.out.println("Dice rolled: " + dice);
+
+            player.diceCount++;
+
+            int option = player.checkOption();
+            player.movePlayer(dice, option);
+
+            System.out.println("Player " + currentPlayer + " Current Position: " + player.position);
+
+            // UC7: Check if the player won
+            if (player.position == WINNING_POSITION) {
+                System.out.println("\nPlayer " + currentPlayer + " won the game!");
+                break;
+            }
+
+            // UC7: Give another turn if player gets a ladder
+            if (option == LADDER) {
+                System.out.println("Player " + currentPlayer + " gets another turn!");
+            } else {
+                // UC7: Switch to the other player
+                if (currentPlayer == 1) {
+                    currentPlayer = 2;
+                } else {
+                    currentPlayer = 1;
+                }
+            }
         }
-        System.out.println("\nTotal DiceCount:"+diceCount);
-        System.out.println("Player won the game!");
-        System.out.println("Final position: " + position);
+
+        // UC7: Display results of both players
+        System.out.println("\n----- Final Results -----");
+
+        System.out.println("Player 1 Position: " + player1.position);
+        System.out.println("Player 2 Position: " + player2.position);
+
+        System.out.println("Player 1 Dice Count: " + player1.diceCount);
+        System.out.println("Player 2 Dice Count: " + player2.diceCount);
+
+        System.out.println("Total Dice Count: "
+                + (player1.diceCount + player2.diceCount));
     }
 
     public static void main(String[] args) {
 
         System.out.println("Welcome to Snake and Ladder Game");
 
-        SnakeAndLadder player = new SnakeAndLadder();
-
-        System.out.println("Player starting position: "
-                + player.getPosition());
-
-        player.playGame();
+        playGame();
     }
 }
