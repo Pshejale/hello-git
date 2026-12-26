@@ -81,6 +81,9 @@ public class EmpWageBuilder implements IComputeEmpWage {
         int totalWage = 0;
         int totalWorkingHours = 0;
 
+        // UC13: Reset daily wage records before calculation
+        company.clearDailyWages();
+
         int workingDaysPerMonth =
                 company.getWorkingDaysPerMonth();
 
@@ -104,11 +107,18 @@ public class EmpWageBuilder implements IComputeEmpWage {
                 int lastdaywage = calculateDailyWage(lastDayHours, company);
                 totalWage=(totalWage - dailyWage + lastdaywage);
                 totalWorkingHours = monthlyWorkingHours;
+
+                // UC13: Store adjusted wage for the last working day
+                company.addDailyWage(lastdaywage);
+
                 System.out.println("Working Hours: " + lastDayHours);
                 System.out.println("Daily Wage: Rs " + lastdaywage);
                 System.out.println("Maximum working hours reached.");
                 break;
             }
+
+            // UC13: Store the daily wage
+            company.addDailyWage(dailyWage);
 
             System.out.println("Working Hours: " + workingHours);
             System.out.println("Daily Wage: Rs " + dailyWage);
@@ -148,6 +158,12 @@ public class EmpWageBuilder implements IComputeEmpWage {
 
             System.out.println(company.getCompany()
                     + ": Rs " + company.getTotalWage());
+
+            // UC13: Display all stored daily wages
+            System.out.println("Daily Wages: "
+                    + company.getDailyWages());
+
+            System.out.println();
         }
     }
 }
