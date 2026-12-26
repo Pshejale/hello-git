@@ -25,6 +25,26 @@ public class EmployeeWage {
         return workingHours * WAGE_PER_HOUR;
     }
 
+    // UC4: Calculate working hours using switch-case
+    public int getWorkingHours(int attendance) {
+
+        switch (attendance) {
+
+            case IS_FULL_TIME:
+                System.out.println("Employee is Full Time");
+                return FULL_TIME_HOURS;
+
+            case IS_PART_TIME:
+                System.out.println("Employee is Part Time");
+                return PART_TIME_HOURS;
+
+            case IS_ABSENT:
+            default:
+                System.out.println("Employee is Absent");
+                return 0;
+        }
+    }
+
     public static void main(String[] args) {
 
         System.out.println("Welcome to Employee Wage Computation Program");
@@ -32,23 +52,8 @@ public class EmployeeWage {
         EmployeeWage employee = new EmployeeWage();
 
         int attendance = employee.checkAttendance();
-        int workingHours = 0;
 
-        // UC3: Full-time and part-time attendance
-        if (attendance == IS_FULL_TIME) {
-
-            System.out.println("Employee is Full Time");
-            workingHours = FULL_TIME_HOURS;
-
-        } else if (attendance == IS_PART_TIME) {
-
-            System.out.println("Employee is Part Time");
-            workingHours = PART_TIME_HOURS;
-
-        } else if (attendance == IS_ABSENT) {
-
-            System.out.println("Employee is Absent");
-        }
+        int workingHours = employee.getWorkingHours(attendance);
 
         int dailyWage = employee.calculateDailyWage(workingHours);
 
