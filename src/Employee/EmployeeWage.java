@@ -1,5 +1,7 @@
 package Employee;
 
+import java.util.Scanner;
+
 public class EmployeeWage {
 
     public static void main(String[] args) {
@@ -31,5 +33,31 @@ public class EmployeeWage {
         // UC9: Retrieve total wages stored in individual objects
         // UC10: Display wages of all companies
         empWageBuilder.displayWages();
+
+        // UC14: Accept company name from user
+        Scanner sc = new Scanner(System.in);
+
+        while (true) {
+
+            System.out.print("\nEnter company name or Exit: ");
+            String company = sc.nextLine().trim();
+
+            if (company.equalsIgnoreCase("Exit")) {
+                System.out.println("Exiting Employee Wage Program");
+                break;
+            }
+
+            // UC14: Retrieve stored total wage for the company
+            int totalWage = empWageBuilder.getTotalWage(company);
+
+            if (totalWage == -1) {
+                System.out.println("Company not found.");
+            } else {
+                System.out.println("Total Employee Wage for "
+                        + company + ": Rs " + totalWage);
+            }
+        }
+
+        sc.close();
     }
 }

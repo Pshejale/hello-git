@@ -2,6 +2,7 @@ package Employee;
 
 import java.util.Random;
 import java.util.ArrayList;
+import java.util.HashMap;
 
 // UC11: Implement employee wage computation interface
 public class EmpWageBuilder implements IComputeEmpWage {
@@ -18,6 +19,10 @@ public class EmpWageBuilder implements IComputeEmpWage {
     private final ArrayList<CompanyEmpWage> companies =
             new ArrayList<>();
 
+    // UC14: Store company objects using company name as key
+    private final HashMap<String, CompanyEmpWage> companyMap =
+            new HashMap<>();
+
     // UC10: Add a new company to the array
     // UC11: Implement interface method
     // UC12: Add a new company using ArrayList
@@ -27,11 +32,20 @@ public class EmpWageBuilder implements IComputeEmpWage {
                                   int workingDaysPerMonth,
                                   int monthlyWorkingHours) {
 
+        // UC14: Prevent duplicate company names
+        if (companyMap.containsKey(company)) {
+            System.out.println("Company already exists.");
+            return;
+        }
+
         CompanyEmpWage companyEmpWage = new CompanyEmpWage(
                 company, wagePerHour,
                 workingDaysPerMonth, monthlyWorkingHours);
 
         companies.add(companyEmpWage);
+
+        // UC14: Add company object to HashMap
+        companyMap.put(company, companyEmpWage);
     }
 
     // UC1 and UC3: Check employee attendance
@@ -165,5 +179,18 @@ public class EmpWageBuilder implements IComputeEmpWage {
 
             System.out.println();
         }
+    }
+
+    // UC14: Retrieve total employee wage using company name
+    @Override
+    public int getTotalWage(String company) {
+
+        CompanyEmpWage companyEmpWage = companyMap.get(company);
+
+        if (companyEmpWage == null) {
+            return -1;
+        }
+
+        return companyEmpWage.getTotalWage();
     }
 }

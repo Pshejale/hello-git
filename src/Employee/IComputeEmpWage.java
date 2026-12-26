@@ -11,4 +11,7 @@ public interface IComputeEmpWage {
     void computeEmpWage();
 
     void displayWages();
+
+    // UC14: Retrieve total wage by company name
+    int getTotalWage(String company);
 }
