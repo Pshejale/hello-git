@@ -7,7 +7,8 @@ public class EmployeeWage {
         System.out.println("Welcome to Employee Wage Computation Program");
 
         // UC10: Create a single builder object
-        EmpWageBuilder empWageBuilder = new EmpWageBuilder();
+        // UC11: Use interface reference for builder object
+        IComputeEmpWage empWageBuilder = new EmpWageBuilder();
 
         // UC9: Create individual objects for each company
         // UC10: Add multiple companies to the builder

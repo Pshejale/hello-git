@@ -2,7 +2,8 @@ package Employee;
 
 import java.util.Random;
 
-public class EmpWageBuilder {
+// UC11: Implement employee wage computation interface
+public class EmpWageBuilder implements IComputeEmpWage {
 
     private static final int IS_ABSENT = 0;
     private static final int IS_FULL_TIME = 1;
@@ -18,6 +19,8 @@ public class EmpWageBuilder {
     private int numberOfCompanies = 0;
 
     // UC10: Add a new company to the array
+    // UC11: Implement interface method
+    @Override
     public void addCompanyEmpWage(String company,
                                   int wagePerHour,
                                   int workingDaysPerMonth,
@@ -121,6 +124,8 @@ public class EmpWageBuilder {
     }
 
     // UC10: Compute employee wages for all companies
+    // UC11: Implement interface method
+    @Override
     public void computeEmpWage() {
 
         for (int i = 0; i < numberOfCompanies; i++) {
@@ -137,6 +142,8 @@ public class EmpWageBuilder {
     }
 
     // UC10: Display total wages for all companies
+    // UC11: Implement interface method
+    @Override
     public void displayWages() {
 
         System.out.println("\n  Monthly Wage Summary  ");
