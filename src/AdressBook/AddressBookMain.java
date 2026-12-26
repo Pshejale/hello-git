@@ -1,5 +1,7 @@
 package AdressBook;
 
+import java.util.Scanner;
+
 public class AddressBookMain {
 
     public static void main(String[] args) {
@@ -7,19 +9,40 @@ public class AddressBookMain {
         // START: Display welcome message
         System.out.println("Welcome to Address Book Program");
 
-        // UC1: Create a contact
-        Contact contact = new Contact(
-                "Rahul",
-                "Patil",
-                "Banashankari",
-                "Bangalore",
-                "Karnataka",
-                "560085",
-                "9876543210",
-                "rahul@example.com"
-        );
+        Scanner sc = new Scanner(System.in);
 
-        System.out.println("\nContact Details:");
-        System.out.println(contact);
+        // UC2: Create address book object
+        AddressBook addressBook = new AddressBook();
+
+        // UC2: Display menu to the user
+        while (true) {
+
+            System.out.println("\n1. Add Contact");
+            System.out.println("2. Display Contacts");
+            System.out.println("3. Exit");
+
+            System.out.print("Enter your choice: ");
+            int choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+
+                case 1:
+                    addressBook.addContact(sc);
+                    break;
+
+                case 2:
+                    addressBook.displayContacts();
+                    break;
+
+                case 3:
+                    System.out.println("Exiting Address Book");
+                    sc.close();
+                    return;
+
+                default:
+                    System.out.println("Invalid choice");
+            }
+        }
     }
 }
