@@ -13,6 +13,7 @@ public class EmployeeWage {
     private static final int PART_TIME_HOURS = 8;
 
     private static final int WORKING_DAYS_PER_MONTH = 20;
+    private static final int Monthly_Working_Hours = 100;
 
     // UC1 and UC3: Check employee attendance
     public int checkAttendance() {
@@ -60,9 +61,18 @@ public class EmployeeWage {
             int attendance = checkAttendance();
             int workingHours = getWorkingHours(attendance);
             int dailyWage = calculateDailyWage(workingHours);
-
             totalWorkingHours += workingHours;
             totalWage += dailyWage;
+            if(totalWorkingHours >= Monthly_Working_Hours){
+                int lastDayHours = Monthly_Working_Hours - (totalWorkingHours - workingHours);
+                int lastdaywage = calculateDailyWage(lastDayHours);
+                totalWage=(totalWage - dailyWage + lastdaywage);
+                totalWorkingHours = Monthly_Working_Hours;
+                System.out.println("Working Hours: " + lastDayHours);
+                System.out.println("Daily Wage: Rs " + lastdaywage);
+                System.out.println("Maximum working hours reached.");
+                break;
+            }
 
             System.out.println("Working Hours: " + workingHours);
             System.out.println("Daily Wage: Rs " + dailyWage);
