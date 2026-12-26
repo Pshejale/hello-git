@@ -12,6 +12,8 @@ public class EmployeeWage {
     private static final int FULL_TIME_HOURS = 8;
     private static final int PART_TIME_HOURS = 8;
 
+    private static final int WORKING_DAYS_PER_MONTH = 20;
+
     // UC1 and UC3: Check employee attendance
     public int checkAttendance() {
 
@@ -25,7 +27,7 @@ public class EmployeeWage {
         return workingHours * WAGE_PER_HOUR;
     }
 
-    // UC4: Calculate working hours using switch-case
+    // UC4: Determine working hours using switch-case
     public int getWorkingHours(int attendance) {
 
         switch (attendance) {
@@ -45,19 +47,40 @@ public class EmployeeWage {
         }
     }
 
+    // UC5: Calculate monthly employee wage
+    public int calculateMonthlyWage() {
+
+        int totalWage = 0;
+        int totalWorkingHours = 0;
+
+        for (int day = 1; day <= WORKING_DAYS_PER_MONTH; day++) {
+
+            System.out.println("\nDay " + day);
+
+            int attendance = checkAttendance();
+            int workingHours = getWorkingHours(attendance);
+            int dailyWage = calculateDailyWage(workingHours);
+
+            totalWorkingHours += workingHours;
+            totalWage += dailyWage;
+
+            System.out.println("Working Hours: " + workingHours);
+            System.out.println("Daily Wage: Rs " + dailyWage);
+        }
+
+        System.out.println("\nTotal Working Hours: " + totalWorkingHours);
+
+        return totalWage;
+    }
+
     public static void main(String[] args) {
 
         System.out.println("Welcome to Employee Wage Computation Program");
 
         EmployeeWage employee = new EmployeeWage();
 
-        int attendance = employee.checkAttendance();
+        int monthlyWage = employee.calculateMonthlyWage();
 
-        int workingHours = employee.getWorkingHours(attendance);
-
-        int dailyWage = employee.calculateDailyWage(workingHours);
-
-        System.out.println("Working Hours: " + workingHours);
-        System.out.println("Daily Employee Wage: Rs " + dailyWage);
+        System.out.println("Total Monthly Employee Wage: Rs " + monthlyWage);
     }
 }
