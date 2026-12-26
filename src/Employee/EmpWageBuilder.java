@@ -11,24 +11,28 @@ public class EmpWageBuilder {
     private static final int FULL_TIME_HOURS = 8;
     private static final int PART_TIME_HOURS = 8;
 
-    // UC9: Instance variables for each company
-    private final String company;
-    private final int wagePerHour;
-    private final int workingDaysPerMonth;
-    private final int monthlyWorkingHours;
+    // UC10: Store multiple company objects using an array
+    private final CompanyEmpWage[] companies =
+            new CompanyEmpWage[10];
 
-    private int totalWage;
+    private int numberOfCompanies = 0;
 
-    // UC9: Constructor to initialize company details
-    public EmpWageBuilder(String company,
-                          int wagePerHour,
-                          int workingDaysPerMonth,
-                          int monthlyWorkingHours) {
+    // UC10: Add a new company to the array
+    public void addCompanyEmpWage(String company,
+                                  int wagePerHour,
+                                  int workingDaysPerMonth,
+                                  int monthlyWorkingHours) {
 
-        this.company = company;
-        this.wagePerHour = wagePerHour;
-        this.workingDaysPerMonth = workingDaysPerMonth;
-        this.monthlyWorkingHours = monthlyWorkingHours;
+        if (numberOfCompanies >= companies.length) {
+            System.out.println("Maximum company limit reached.");
+            return;
+        }
+
+        companies[numberOfCompanies] = new CompanyEmpWage(
+                company, wagePerHour,
+                workingDaysPerMonth, monthlyWorkingHours);
+
+        numberOfCompanies++;
     }
 
     // UC1 and UC3: Check employee attendance
@@ -41,9 +45,11 @@ public class EmpWageBuilder {
     // UC2: Calculate daily employee wage
     // UC8: Pass wage per hour as a parameter
     // UC9: Use instance variable for wage per hour
-    public int calculateDailyWage(int workingHours) {
+    // UC10: Calculate daily wage using company object
+    public int calculateDailyWage(int workingHours,
+                                  CompanyEmpWage company) {
 
-        return workingHours * wagePerHour;
+        return workingHours * company.getWagePerHour();
     }
 
     // UC4: Determine working hours using switch-case
@@ -70,12 +76,19 @@ public class EmpWageBuilder {
     // UC7: Compute employee wage using class method
     // UC8: Compute employee wage for multiple companies
     // UC9: Compute monthly wage using instance variables
-    public int calculateMonthlyWage() {
+    // UC10: Compute monthly wage using CompanyEmpWage object
+    public int calculateMonthlyWage(CompanyEmpWage company) {
 
-        totalWage = 0;
+        int totalWage = 0;
         int totalWorkingHours = 0;
 
-        System.out.println("\nCompany: " + company);
+        int workingDaysPerMonth =
+                company.getWorkingDaysPerMonth();
+
+        int monthlyWorkingHours =
+                company.getMonthlyWorkingHours();
+
+        System.out.println("\nCompany: " + company.getCompany());
 
         for (int day = 1; day <= workingDaysPerMonth; day++) {
 
@@ -83,13 +96,13 @@ public class EmpWageBuilder {
 
             int attendance = checkAttendance();
             int workingHours = getWorkingHours(attendance);
-            int dailyWage = calculateDailyWage(workingHours);
+            int dailyWage = calculateDailyWage(workingHours, company);
             totalWorkingHours += workingHours;
             totalWage += dailyWage;
 
             if(totalWorkingHours >= monthlyWorkingHours){
                 int lastDayHours = monthlyWorkingHours - (totalWorkingHours - workingHours);
-                int lastdaywage = calculateDailyWage(lastDayHours);
+                int lastdaywage = calculateDailyWage(lastDayHours, company);
                 totalWage=(totalWage - dailyWage + lastdaywage);
                 totalWorkingHours = monthlyWorkingHours;
                 System.out.println("Working Hours: " + lastDayHours);
@@ -107,13 +120,31 @@ public class EmpWageBuilder {
         return totalWage;
     }
 
-    // UC9: Retrieve the saved total wage
-    public int getTotalWage() {
-        return totalWage;
+    // UC10: Compute employee wages for all companies
+    public void computeEmpWage() {
+
+        for (int i = 0; i < numberOfCompanies; i++) {
+
+            CompanyEmpWage company = companies[i];
+
+            int totalWage = calculateMonthlyWage(company);
+
+            company.setTotalWage(totalWage);
+
+            System.out.println("Total Monthly Employee Wage: Rs "
+                    + company.getTotalWage());
+        }
     }
 
-    // UC9: Retrieve the company name
-    public String getCompany() {
-        return company;
+    // UC10: Display total wages for all companies
+    public void displayWages() {
+
+        System.out.println("\n  Monthly Wage Summary  ");
+
+        for (int i = 0; i < numberOfCompanies; i++) {
+
+            System.out.println(companies[i].getCompany()
+                    + ": Rs " + companies[i].getTotalWage());
+        }
     }
 }
