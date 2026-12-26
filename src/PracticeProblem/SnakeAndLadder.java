@@ -62,18 +62,19 @@ public class SnakeAndLadder {
 
     // UC4: Repeat until winning position
     public void playGame() {
-
+        int diceCount=0;//UC4 : Total number of time dice is roled
         while (position < WINNING_POSITION) {
 
             int dice = rollDice();
 
             System.out.println("\nDice rolled: " + dice);
-
+            diceCount++;
             int option = checkOption();
             movePlayer(dice, option);
+            System.out.println("Current Position: " + position);
         }
-
-        System.out.println("\nPlayer won the game!");
+        System.out.println("\nTotal DiceCount:"+diceCount);
+        System.out.println("Player won the game!");
         System.out.println("Final position: " + position);
     }
 
